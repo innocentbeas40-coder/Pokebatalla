@@ -29,7 +29,7 @@ const colores = {
 };
 
 function obtenerColorTipo(tipo) {
-  return colores[tipo] || "#AAAAAA";
+  return colores[tipo] || "#00000";
 }
 
 // el color del texto segun el fondo

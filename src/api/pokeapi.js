@@ -9,3 +9,18 @@ export async function getPokemon(name) {
 
     return data;
 }
+
+
+export async function getPokemonList() {
+    const response = await fetch(
+        "https://pokeapi.co/api/v2/pokemon?limit=1025"
+    );
+
+    if (!response.ok) {
+        throw new Error("No se pudo obtener la lista de Pokémon");
+    }
+
+    const data = await response.json();
+
+    return data.results;
+}
