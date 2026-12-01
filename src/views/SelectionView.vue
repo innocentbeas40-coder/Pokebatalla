@@ -46,14 +46,21 @@ onMounted(async () => {
       <p>Total de Pokémon: {{ pokemones.length }}</p>
 
       <div
-        v-for="pokemon in pokemones"
+        v-for="(pokemon, index) in pokemones"
         :key="pokemon.name"
         class="pokemon_item"
       >
-        {{ pokemon.name }}
+        <img
+          :src="`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${index + 1}.png`"
+          :alt="pokemon.name"
+        />
+
+        <p>{{ pokemon.name }}</p>
+        <span>#{{ index + 1 }}</span>
+
       </div>
+
     </section>
-    
   </main>
 </template>
 
