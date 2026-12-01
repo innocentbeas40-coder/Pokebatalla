@@ -41,9 +41,10 @@ onMounted(async () => {
     </section>
 
     <p v-if="cargando">Cargando Pokémon...</p>
+    
 
     <section v-else class="pokemon_list">
-      <p>Total de Pokémon: {{ pokemones.length }}</p>
+      <!-- <p>Total de Pokémon: {{ pokemones.length }}</p> -->
 
       <div
         v-for="(pokemon, index) in pokemones"
@@ -65,8 +66,10 @@ onMounted(async () => {
 </template>
 
 <style lang="scss" scoped>
+
+@use "../assets/scss/variables" as v;
+
 .selection {
-  flex: 1;
   padding: 2rem;
   background-color: #111111;
   color: #ffffff;
@@ -75,29 +78,18 @@ onMounted(async () => {
 
 .selection_header {
   margin-bottom: 3rem;
-
-  h1 {
-    font-size: 2.5rem;
-    font-weight: 900;
-  }
-
-  p {
-    margin-top: 1rem;
-    color: #aaaaaa;
-  }
 }
+
 
 .team {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
   gap: 2rem;
 }
 
 .team_slot {
-  width: 20rem;
   padding: 1.5rem;
-  border: 2px solid #444444;
+  border: 2px solid v.$color-border;
   border-radius: 1rem;
   background-color: #1c1c1c;
 
@@ -127,9 +119,46 @@ onMounted(async () => {
   }
 }
 
+
+.pokemon_list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 6rem;
+}
+
+.pokemon_item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  border: 2px solid #444444;
+  border-radius: 1rem;
+  background-color: #1c1c1c;
+  text-transform: capitalize;
+
+  img {
+    width: 11rem;
+  }
+
+  p {
+    font-weight: 800;
+  }
+
+  span {
+    margin-top: 0.5rem;
+    color: #aaaaaa;
+  }
+}
+
+
 @media (min-width: 1024px) {
   .team_slot {
     width: 25rem;
+  }
+
+  .pokemon_list {
+    grid-template-columns: repeat(5, 1fr);
   }
 }
 </style>
