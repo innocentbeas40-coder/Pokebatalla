@@ -24,3 +24,13 @@ export async function getPokemonList() {
 
     return data.results;
 }
+
+export async function getPokemonMove(url) {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("No se pudo obtener el movimiento");
+  }
+
+  return await response.json();
+}
